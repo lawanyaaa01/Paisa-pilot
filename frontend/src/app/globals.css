@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-devanagari/wdth.css";
+
+/* The colours of a kulfi cart: pistachio, jamun, haldi and rani pink, and a clay gullak. */
+@theme {
+  --color-mint: #dcebca;
+  --color-mint-deep: #c2dba6;
+  --color-paper: #fcfef8;
+  --color-jamun: #35163f;
+  --color-jamun-light: #55315f;
+  --color-dusk: #665070;
+  --color-haldi: #ffbe1a;
+  --color-rani: #cf1f63;
+  --color-leaf: #17693f;
+  --color-chilli: #b3271e;
+  --color-clay: #c9623a;
+  --color-neel: #7f8cf0;
+  --color-candy: #ec4f8f;
+  --color-haldi-deep: #c48f00;
+  --font-sans:
+    "Anek Latin Variable", "Anek Devanagari Variable", "Noto Sans Devanagari", system-ui, sans-serif;
+  --radius-sheet: 1.5rem;
+  --radius-control: 0.75rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-mint);
+    color: var(--color-jamun);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 750;
+    font-stretch: 112%;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-rani);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(53 22 63 / 0.6);
+  }
+}
+
+/* Big amounts are wide and heavy, like hand-painted shop signs. */
+@utility figure {
+  font-stretch: 118%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+/* A row of painted triangles, the pattern on a clay gullak. */
+@utility painted-edge {
+  height: 10px;
+  background: conic-gradient(from -45deg at bottom, var(--color-haldi) 90deg, transparent 0) 50% / 20px
+    10px repeat-x;
+}
+
+/* Marks an amount that was worked out rather than written down. */
+@utility estimated {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    rgb(53 22 63 / 0.06) 7px 9px
+  );
+}
+
+@keyframes listening {
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@utility animate-listening {
+  animation: listening 1.4s ease-out infinite;
+}
+
+@keyframes coin-drop {
+  0% {
+    transform: translateY(-46px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateY(16px);
+    opacity: 1;
+  }
+}
+
+@utility animate-coin {
+  animation: coin-drop 1.5s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@utility animate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s infinite;
+}
+
+@keyframes look-around {
+  0%,
+  100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@utility animate-look {
+  animation: look-around 1.6s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@utility animate-wave {
+  transform-box: fill-box;
+  transform-origin: 90% 90%;
+  animation: wave 0.7s ease-in-out 4;
+}
+
+@keyframes hop-in {
+  0% {
+    transform: translateY(60%);
+  }
+  60% {
+    transform: translateY(-6%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@utility animate-hop-in {
+  animation: hop-in 0.45s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
